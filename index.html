@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>To-Do Web App</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<style>
+  :root{
+    --bg: #e6ebf1;            /* outside shade */
+    --card: #f9fbfd;          /* inside box */
+    --border: #d0d7e1;
+    --text: #1e2a38;
+    --muted:#7b8a97;
+    --primary:#4A90E2;
+    --danger:#FF6B6B;
+    --success:#29b06f;
+  }
+
+  /* Page centered layout */
+  html, body { height: 100%; }
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,Arial,sans-serif;
+    color:var(--text);
+    background: var(--bg);
+    display:grid;                /* centers when content is short, scrolls when tall */
+    place-items:center;
+    padding:24px;                /* keeps space when it needs to scroll */
+  }
+
+  /* Main app card */
+  .app{
+    width:min(760px, 94vw);
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:18px;
+    box-shadow:0 14px 40px rgba(0,0,0,.16);
+    padding:28px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  h1{ margin:0; font-size:28px; }
+  .row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;                    /* natural space between inputs & buttons */
+    margin-bottom:16px;
+  }
+
+  input[type="text"], input[type="datetime-local"]{
+    flex:1 1 220px;
+    min-width:180px;
+    padding:10px 12px;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    background:#fff;
+    outline:none;
+  }
+  input:focus{ box-shadow:0 0 0 3px rgba(74,144,226,.18); }
+
+  /* Buttons + consistent gaps */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:8px;
+    padding:10px 14px;
+    border:none; border-radius:12px;
+    background:var(--primary); color:#fff; cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.1); }
+  .btn:active{ transform:translateY(0); opacity:.9; }
+  .btn-danger{ background:var(--danger); }
+  .btn-success{ background:var(--success); }
+  .btn-ghost{ background:#eef4ff; color:#2a4a7b; }
+
+  /* Stats */
+  .stats{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; color:var(--muted); }
+
+  .progress{
+    flex:1 1 220px; height:12px; background:#e9eef6; border-radius:999px; overflow:hidden;
+  }
+  .bar{ height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--danger)); transition:width .35s ease; }
+
+  /* Tasks */
+  ul{ list-style:none; padding:0; margin:0; }
+  li{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:12px 14px; margin-top:10px;
+    background:#ffffff; border:1px solid var(--border); border-radius:12px;
+  }
+  .task-text{ flex:1; }
+  .completed{ text-decoration:line-through; color:var(--muted); }
+
+  /* Action button group with spacing */
+  .actions{ display:flex; gap:8px; }
+
+  /* Dark mode (optional) */
+  .dark body, body.dark { background:#141926; color:#e9eef6; }
+  body.dark .app{ background:#1b2030; border-color:#2c3550; }
+  body.dark input{ background:#101626; color:#e9eef6; border-color:#2c3550; }
+  body.dark .btn-ghost{ background:#27304b; color:#e9eef6; }
+  body.dark li{ background:#141b2d; border-color:#2c3550; }
+  body.dark .progress{ background:#24304a; }
+</style>
+<body>
+  <div class="app">
+    <header>
+      <h1>✅ To-Do Web App</h1>
+      <button id="theme" class="btn btn-ghost">🌙 Dark Mode</button>
+    </header>
+
+    <div class="row stats">
+      <div class="progress"><div id="bar" class="bar"></div></div>
+      <div id="pct">0% Completed</div>
+      <div id="streak">🔥 Streak: 0 days</div>
+      <button id="reset" class="btn btn-danger">🔄 Reset Streak</button>
+    </div>
+
+    <div class="row">
+      <input id="task" type="text" placeholder="Enter task…">
+      <input id="when" type="datetime-local">
+      <button id="add" class="btn">➕ Add Task</button>
+    </div>
+
+    <ul id="list"></ul>
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
